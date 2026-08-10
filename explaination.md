@@ -65,3 +65,14 @@ than add
 npx expo install expo-web-browser expo-auth-session
 
 add expo public key in .env
+
+clerk auth is only in sign-in and sign-up page
+
+when we done doing authentication now we move forward to setup db on supabase
+
+Greninja
+@n!\^b()r$e
+
+npm install @supabase/supabase-js
+
+add env variable
