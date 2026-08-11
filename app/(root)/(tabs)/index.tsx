@@ -1,10 +1,19 @@
+import FeaturedCard from "@/components/FeaturedCard";
+import PropertyCard from "@/components/PropertyCard";
 import { supabase } from "@/lib/supabase";
 import { Property } from "@/types";
 import { useUser } from "@clerk/expo";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
-import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
@@ -15,7 +24,9 @@ export default function HomeScreen() {
   const [recommended, setRecommended] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
 
-  console.log(featured, recommended);
+  {
+    /*console.log(featured, recommended);*/
+  }
 
   const fetchProperties = async () => {
     setLoading(true);
@@ -83,9 +94,38 @@ export default function HomeScreen() {
               <Text className="text-gray-400 text-sm flex-1">
                 Search Properties, cities...
               </Text>
+              <TouchableOpacity
+                onPress={() =>
+                  router.push("/(root)/(tabs)/search?openFilters=true")
+                }
+                className="w-8 h-8 bg-blue-600 rounded-xl items-center justify-center"
+              >
+                <Ionicons name="options-outline" size={15} color="white" />
+              </TouchableOpacity>
             </TouchableOpacity>
 
             {/* {Fearured Section} */}
+            <View className="mb-6">
+              <Text className="text-gray-900 text-lg font-bold px-5 mb-4">
+                Featured
+              </Text>
+              {loading ? (
+                <ActivityIndicator
+                  size={"small"}
+                  color="#2563eb"
+                  className="py-10"
+                ></ActivityIndicator>
+              ) : (
+                <FlatList
+                  data={featured}
+                  keyExtractor={(item) => item.id}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ paddingHorizontal: 20 }}
+                  renderItem={({ item }) => <FeaturedCard property={item} />}
+                />
+              )}
+            </View>
 
             {/* {Recommended Header} */}
 
@@ -96,7 +136,7 @@ export default function HomeScreen() {
         }
         renderItem={({ item }) => (
           <View className="px-5">
-            <Text>{item.title}</Text>
+            <PropertyCard property={item} />
           </View>
         )}
         ListEmptyComponent={
